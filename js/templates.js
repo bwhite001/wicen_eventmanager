@@ -3,17 +3,17 @@
  * Handles event template CRUD operations and UI
  */
 
-import { 
-    getAllEventTemplates, 
-    createEventTemplate, 
-    updateEventTemplate, 
+import {
+    getAllEventTemplates,
+    createEventTemplate,
+    updateEventTemplate,
     deleteEventTemplate,
     getEventTemplate
 } from './db.js';
-import { 
-    showModal, 
-    showSuccess, 
-    showError, 
+import {
+    showModal,
+    showSuccess,
+    showError,
     confirm
 } from './ui.js';
 

@@ -3,18 +3,18 @@
  * Handles event instance CRUD operations and operator assignments
  */
 
-import { 
-    getAllEvents, 
-    createEvent, 
-    updateEvent, 
+import {
+    getAllEvents,
+    createEvent,
+    updateEvent,
     deleteEvent,
     getEvent,
     getEventTemplate
 } from './db.js';
-import { 
-    showModal, 
-    showSuccess, 
-    showError, 
+import {
+    showModal,
+    showSuccess,
+    showError,
     confirm
 } from './ui.js';
 

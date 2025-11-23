@@ -17,21 +17,21 @@ let db = null;
 export async function initDatabase() {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
-        
+
         request.onerror = () => {
             logError('Database', request.error);
             reject(request.error);
         };
-        
+
         request.onsuccess = () => {
             db = request.result;
             console.log('Database initialized successfully');
             resolve(db);
         };
-        
+
         request.onupgradeneeded = (event) => {
             const database = event.target.result;
-            
+
             // Create Volunteers object store
             if (!database.objectStoreNames.contains('volunteers')) {
                 const volunteerStore = database.createObjectStore('volunteers', { keyPath: 'id' });
@@ -40,14 +40,14 @@ export async function initDatabase() {
                 volunteerStore.createIndex('role', 'role', { unique: false });
                 volunteerStore.createIndex('active', 'active', { unique: false });
             }
-            
+
             // Create Event Templates object store
             if (!database.objectStoreNames.contains('eventTemplates')) {
                 const templateStore = database.createObjectStore('eventTemplates', { keyPath: 'id' });
                 templateStore.createIndex('name', 'name', { unique: false });
                 templateStore.createIndex('isTemplate', 'isTemplate', { unique: false });
             }
-            
+
             // Create Events object store
             if (!database.objectStoreNames.contains('events')) {
                 const eventStore = database.createObjectStore('events', { keyPath: 'id' });
@@ -56,12 +56,12 @@ export async function initDatabase() {
                 eventStore.createIndex('status', 'status', { unique: false });
                 eventStore.createIndex('name', 'name', { unique: false });
             }
-            
+
             // Create App Settings object store
             if (!database.objectStoreNames.contains('appSettings')) {
                 database.createObjectStore('appSettings', { keyPath: 'key' });
             }
-            
+
             console.log('Database schema created');
         };
     });
@@ -89,7 +89,7 @@ function getDB() {
  */
 export async function createVolunteer(volunteerData) {
     const database = getDB();
-    
+
     const volunteer = {
         id: generateUUID(),
         callsign: volunteerData.callsign.toUpperCase(),
@@ -103,12 +103,12 @@ export async function createVolunteer(volunteerData) {
         createdAt: getCurrentTimestamp(),
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readwrite');
         const store = transaction.objectStore('volunteers');
         const request = store.add(volunteer);
-        
+
         request.onsuccess = () => resolve(volunteer);
         request.onerror = () => reject(request.error);
     });
@@ -121,12 +121,12 @@ export async function createVolunteer(volunteerData) {
  */
 export async function getVolunteer(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readonly');
         const store = transaction.objectStore('volunteers');
         const request = store.get(id);
-        
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
@@ -139,13 +139,13 @@ export async function getVolunteer(id) {
  */
 export async function getVolunteerByCallsign(callsign) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readonly');
         const store = transaction.objectStore('volunteers');
         const index = store.index('callsign');
         const request = index.get(callsign.toUpperCase());
-        
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
@@ -158,15 +158,15 @@ export async function getVolunteerByCallsign(callsign) {
  */
 export async function getAllVolunteers(filters = {}) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readonly');
         const store = transaction.objectStore('volunteers');
         const request = store.getAll();
-        
+
         request.onsuccess = () => {
             let volunteers = request.result;
-            
+
             // Apply filters
             if (filters.role) {
                 volunteers = volunteers.filter(v => v.role === filters.role);
@@ -176,14 +176,14 @@ export async function getAllVolunteers(filters = {}) {
             }
             if (filters.search) {
                 const term = filters.search.toLowerCase();
-                volunteers = volunteers.filter(v => 
+                volunteers = volunteers.filter(v =>
                     v.callsign.toLowerCase().includes(term) ||
                     v.firstName.toLowerCase().includes(term) ||
                     v.lastName.toLowerCase().includes(term) ||
                     (v.email && v.email.toLowerCase().includes(term))
                 );
             }
-            
+
             resolve(volunteers);
         };
         request.onerror = () => reject(request.error);
@@ -199,11 +199,11 @@ export async function getAllVolunteers(filters = {}) {
 export async function updateVolunteer(id, updates) {
     const database = getDB();
     const volunteer = await getVolunteer(id);
-    
+
     if (!volunteer) {
         throw new Error('Volunteer not found');
     }
-    
+
     const updated = {
         ...volunteer,
         ...updates,
@@ -211,12 +211,12 @@ export async function updateVolunteer(id, updates) {
         callsign: volunteer.callsign, // Callsign cannot be changed
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readwrite');
         const store = transaction.objectStore('volunteers');
         const request = store.put(updated);
-        
+
         request.onsuccess = () => resolve(updated);
         request.onerror = () => reject(request.error);
     });
@@ -229,12 +229,12 @@ export async function updateVolunteer(id, updates) {
  */
 export async function deleteVolunteer(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['volunteers'], 'readwrite');
         const store = transaction.objectStore('volunteers');
         const request = store.delete(id);
-        
+
         request.onsuccess = () => resolve();
         request.onerror = () => reject(request.error);
     });
@@ -247,16 +247,16 @@ export async function deleteVolunteer(id) {
  */
 export async function getVolunteerAssignments(volunteerId) {
     const events = await getAllEvents();
-    
+
     return events.filter(event => {
         // Check base station assignments
         const inBase = event.baseStationOperators?.some(op => op.volunteerId === volunteerId);
-        
+
         // Check checkpoint assignments
-        const inCheckpoints = event.assignments?.some(assignment => 
+        const inCheckpoints = event.assignments?.some(assignment =>
             assignment.operators.some(op => op.volunteerId === volunteerId)
         );
-        
+
         return inBase || inCheckpoints;
     });
 }
@@ -272,7 +272,7 @@ export async function getVolunteerAssignments(volunteerId) {
  */
 export async function createEventTemplate(templateData) {
     const database = getDB();
-    
+
     const template = {
         id: generateUUID(),
         name: templateData.name,
@@ -286,12 +286,12 @@ export async function createEventTemplate(templateData) {
         createdAt: getCurrentTimestamp(),
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['eventTemplates'], 'readwrite');
         const store = transaction.objectStore('eventTemplates');
         const request = store.add(template);
-        
+
         request.onsuccess = () => resolve(template);
         request.onerror = () => reject(request.error);
     });
@@ -304,12 +304,12 @@ export async function createEventTemplate(templateData) {
  */
 export async function getEventTemplate(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['eventTemplates'], 'readonly');
         const store = transaction.objectStore('eventTemplates');
         const request = store.get(id);
-        
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
@@ -321,12 +321,12 @@ export async function getEventTemplate(id) {
  */
 export async function getAllEventTemplates() {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['eventTemplates'], 'readonly');
         const store = transaction.objectStore('eventTemplates');
         const request = store.getAll();
-        
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
@@ -341,23 +341,23 @@ export async function getAllEventTemplates() {
 export async function updateEventTemplate(id, updates) {
     const database = getDB();
     const template = await getEventTemplate(id);
-    
+
     if (!template) {
         throw new Error('Template not found');
     }
-    
+
     const updated = {
         ...template,
         ...updates,
         id: template.id,
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['eventTemplates'], 'readwrite');
         const store = transaction.objectStore('eventTemplates');
         const request = store.put(updated);
-        
+
         request.onsuccess = () => resolve(updated);
         request.onerror = () => reject(request.error);
     });
@@ -370,12 +370,12 @@ export async function updateEventTemplate(id, updates) {
  */
 export async function deleteEventTemplate(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['eventTemplates'], 'readwrite');
         const store = transaction.objectStore('eventTemplates');
         const request = store.delete(id);
-        
+
         request.onsuccess = () => resolve();
         request.onerror = () => reject(request.error);
     });
@@ -392,7 +392,7 @@ export async function deleteEventTemplate(id) {
  */
 export async function createEvent(eventData) {
     const database = getDB();
-    
+
     const event = {
         id: generateUUID(),
         templateId: eventData.templateId,
@@ -409,12 +409,12 @@ export async function createEvent(eventData) {
         createdAt: getCurrentTimestamp(),
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['events'], 'readwrite');
         const store = transaction.objectStore('events');
         const request = store.add(event);
-        
+
         request.onsuccess = () => resolve(event);
         request.onerror = () => reject(request.error);
     });
@@ -427,12 +427,12 @@ export async function createEvent(eventData) {
  */
 export async function getEvent(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['events'], 'readonly');
         const store = transaction.objectStore('events');
         const request = store.get(id);
-        
+
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
@@ -445,15 +445,15 @@ export async function getEvent(id) {
  */
 export async function getAllEvents(filters = {}) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['events'], 'readonly');
         const store = transaction.objectStore('events');
         const request = store.getAll();
-        
+
         request.onsuccess = () => {
             let events = request.result;
-            
+
             // Apply filters
             if (filters.status) {
                 events = events.filter(e => e.status === filters.status);
@@ -469,10 +469,10 @@ export async function getAllEvents(filters = {}) {
                 const today = new Date().toISOString().split('T')[0];
                 events = events.filter(e => e.eventDate < today);
             }
-            
+
             // Sort by date (most recent first)
             events.sort((a, b) => new Date(b.eventDate) - new Date(a.eventDate));
-            
+
             resolve(events);
         };
         request.onerror = () => reject(request.error);
@@ -488,23 +488,23 @@ export async function getAllEvents(filters = {}) {
 export async function updateEvent(id, updates) {
     const database = getDB();
     const event = await getEvent(id);
-    
+
     if (!event) {
         throw new Error('Event not found');
     }
-    
+
     const updated = {
         ...event,
         ...updates,
         id: event.id,
         updatedAt: getCurrentTimestamp()
     };
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['events'], 'readwrite');
         const store = transaction.objectStore('events');
         const request = store.put(updated);
-        
+
         request.onsuccess = () => resolve(updated);
         request.onerror = () => reject(request.error);
     });
@@ -517,12 +517,12 @@ export async function updateEvent(id, updates) {
  */
 export async function deleteEvent(id) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['events'], 'readwrite');
         const store = transaction.objectStore('events');
         const request = store.delete(id);
-        
+
         request.onsuccess = () => resolve();
         request.onerror = () => reject(request.error);
     });
@@ -539,12 +539,12 @@ export async function deleteEvent(id) {
  */
 export async function getSetting(key) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['appSettings'], 'readonly');
         const store = transaction.objectStore('appSettings');
         const request = store.get(key);
-        
+
         request.onsuccess = () => resolve(request.result?.value);
         request.onerror = () => reject(request.error);
     });
@@ -558,12 +558,12 @@ export async function getSetting(key) {
  */
 export async function setSetting(key, value) {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['appSettings'], 'readwrite');
         const store = transaction.objectStore('appSettings');
         const request = store.put({ key, value });
-        
+
         request.onsuccess = () => resolve();
         request.onerror = () => reject(request.error);
     });
@@ -584,7 +584,7 @@ export async function bulkImportVolunteers(volunteers) {
         skipped: 0,
         errors: []
     };
-    
+
     for (const volunteerData of volunteers) {
         try {
             // Check if callsign already exists
@@ -597,7 +597,7 @@ export async function bulkImportVolunteers(volunteers) {
                 });
                 continue;
             }
-            
+
             await createVolunteer(volunteerData);
             results.imported++;
         } catch (error) {
@@ -607,7 +607,7 @@ export async function bulkImportVolunteers(volunteers) {
             });
         }
     }
-    
+
     return results;
 }
 
@@ -622,7 +622,7 @@ export async function exportAllData() {
         getAllEvents(),
         getAllSettings()
     ]);
-    
+
     return {
         version: DB_VERSION,
         exportDate: getCurrentTimestamp(),
@@ -639,12 +639,12 @@ export async function exportAllData() {
  */
 async function getAllSettings() {
     const database = getDB();
-    
+
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(['appSettings'], 'readonly');
         const store = transaction.objectStore('appSettings');
         const request = store.getAll();
-        
+
         request.onsuccess = () => {
             const settings = {};
             request.result.forEach(item => {
@@ -667,7 +667,7 @@ export async function importAllData(data) {
         templates: { imported: 0, skipped: 0 },
         events: { imported: 0, skipped: 0 }
     };
-    
+
     // Import volunteers
     if (data.volunteers) {
         for (const volunteer of data.volunteers) {
@@ -684,7 +684,7 @@ export async function importAllData(data) {
             }
         }
     }
-    
+
     // Import templates
     if (data.templates) {
         for (const template of data.templates) {
@@ -696,7 +696,7 @@ export async function importAllData(data) {
             }
         }
     }
-    
+
     // Import events
     if (data.events) {
         for (const event of data.events) {
@@ -708,7 +708,7 @@ export async function importAllData(data) {
             }
         }
     }
-    
+
     return results;
 }
 

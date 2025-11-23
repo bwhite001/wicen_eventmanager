@@ -25,14 +25,14 @@ class PDFGenerator {
      */
     prepareTemplateData(event, template, volunteers) {
         const eventDate = new Date(event.eventDate);
-        
+
         // Format date: "27th April 2025"
         const day = eventDate.getDate();
         const daySuffix = getOrdinalSuffix(day);
         const monthName = eventDate.toLocaleString('en-US', { month: 'long' });
         const year = eventDate.getFullYear();
         const dayName = eventDate.toLocaleString('en-US', { weekday: 'long' });
-        
+
         // Format times
         const formatTimeHrs = (timeString) => {
             if (!timeString) return null;
@@ -52,7 +52,7 @@ class PDFGenerator {
         // Process checkpoints with assigned operators
         const checkpoints = event.checkpoints.map(checkpoint => {
             const assignment = event.assignments.find(a => a.checkpointId === checkpoint.id);
-            
+
             const operators = assignment ? assignment.operators.map(op => {
                 const volunteer = volunteers.find(v => v.id === op.volunteerId);
                 return volunteer ? {
@@ -79,9 +79,9 @@ class PDFGenerator {
         });
 
         // Determine frequency configuration
-        const hasRepeater = template.baseStation.primaryFreq.includes('+') || 
+        const hasRepeater = template.baseStation.primaryFreq.includes('+') ||
                            template.baseStation.primaryFreq.includes('-');
-        const hasSimplexFallback = template.baseStation.simplexFallback && 
+        const hasSimplexFallback = template.baseStation.simplexFallback &&
                                    template.baseStation.simplexFallback.trim() !== '';
 
         return {
@@ -90,10 +90,10 @@ class PDFGenerator {
             EVENT_DATE_FORMATTED: `${day}${daySuffix} ${monthName} ${year}`,
             EVENT_DAY: dayName,
             EVENT_START_TIME: formatTimeHrs(event.startTime),
-            GENERATION_DATE: new Date().toLocaleDateString('en-GB', { 
-                day: 'numeric', 
-                month: 'long', 
-                year: 'numeric' 
+            GENERATION_DATE: new Date().toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
             }),
 
             // Base Station
@@ -160,7 +160,7 @@ class PDFGenerator {
 
             // TODO: Implement full PDF generation using the template structure
             // This is a placeholder that will be fully implemented
-            
+
             // For now, create a simple PDF
             doc.setFontSize(20);
             doc.text('WICEN Event Manager', 105, 20, { align: 'center' });
@@ -171,12 +171,12 @@ class PDFGenerator {
 
             // Generate filename
             const filename = `${event.name.replace(/\s+/g, '-')}-Operations-Guide.pdf`;
-            
+
             // Save PDF
             doc.save(filename);
-            
+
             showSuccess('PDF generated successfully', 'Export Complete');
-            
+
             return { filename, success: true };
         } catch (error) {
             console.error('PDF generation error:', error);

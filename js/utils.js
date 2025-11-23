@@ -23,34 +23,34 @@ export function generateUUID() {
  */
 export function formatDate(date, format = 'long') {
     const d = typeof date === 'string' ? new Date(date) : date;
-    
+
     if (!(d instanceof Date) || isNaN(d)) {
         return 'Invalid Date';
     }
-    
+
     switch (format) {
-        case 'short':
-            return d.toLocaleDateString('en-GB', { 
-                day: '2-digit', 
-                month: '2-digit', 
-                year: 'numeric' 
-            });
-        case 'long':
-            return d.toLocaleDateString('en-GB', { 
-                day: 'numeric', 
-                month: 'long', 
-                year: 'numeric' 
-            });
-        case 'iso':
-            return d.toISOString().split('T')[0];
-        case 'display':
-            const day = d.getDate();
-            const suffix = getOrdinalSuffix(day);
-            const month = d.toLocaleString('en-US', { month: 'long' });
-            const year = d.getFullYear();
-            return `${day}${suffix} ${month} ${year}`;
-        default:
-            return d.toLocaleDateString('en-GB');
+    case 'short':
+        return d.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+    case 'long':
+        return d.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    case 'iso':
+        return d.toISOString().split('T')[0];
+    case 'display':
+        const day = d.getDate();
+        const suffix = getOrdinalSuffix(day);
+        const month = d.toLocaleString('en-US', { month: 'long' });
+        const year = d.getFullYear();
+        return `${day}${suffix} ${month} ${year}`;
+    default:
+        return d.toLocaleDateString('en-GB');
     }
 }
 
@@ -62,10 +62,10 @@ export function formatDate(date, format = 'long') {
 export function getOrdinalSuffix(day) {
     if (day > 3 && day < 21) return 'th';
     switch (day % 10) {
-        case 1: return 'st';
-        case 2: return 'nd';
-        case 3: return 'rd';
-        default: return 'th';
+    case 1: return 'st';
+    case 2: return 'nd';
+    case 3: return 'rd';
+    default: return 'th';
     }
 }
 
@@ -77,24 +77,24 @@ export function getOrdinalSuffix(day) {
  */
 export function formatTime(time, format = '12h') {
     if (!time) return '';
-    
+
     const [hours, minutes] = time.split(':').map(Number);
-    
+
     if (isNaN(hours) || isNaN(minutes)) {
         return 'Invalid Time';
     }
-    
+
     switch (format) {
-        case '12h':
-            const period = hours >= 12 ? 'PM' : 'AM';
-            const hour12 = hours % 12 || 12;
-            return `${hour12}:${minutes.toString().padStart(2, '0')} ${period}`;
-        case '24h':
-            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
-        case 'hrs':
-            return `${hours.toString().padStart(2, '0')}${minutes.toString().padStart(2, '0')}hrs`;
-        default:
-            return time;
+    case '12h':
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const hour12 = hours % 12 || 12;
+        return `${hour12}:${minutes.toString().padStart(2, '0')} ${period}`;
+    case '24h':
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    case 'hrs':
+        return `${hours.toString().padStart(2, '0')}${minutes.toString().padStart(2, '0')}hrs`;
+    default:
+        return time;
     }
 }
 
@@ -131,12 +131,12 @@ export function validatePhone(phone) {
 export function validateGPS(lat, lon) {
     const latitude = parseFloat(lat);
     const longitude = parseFloat(lon);
-    
+
     if (isNaN(latitude) || isNaN(longitude)) {
         return false;
     }
-    
-    return latitude >= -90 && latitude <= 90 && 
+
+    return latitude >= -90 && latitude <= 90 &&
            longitude >= -180 && longitude <= 180;
 }
 
@@ -221,7 +221,7 @@ export function sortBy(array, property, order = 'asc') {
     return [...array].sort((a, b) => {
         const aVal = a[property];
         const bVal = b[property];
-        
+
         if (aVal < bVal) return order === 'asc' ? -1 : 1;
         if (aVal > bVal) return order === 'asc' ? 1 : -1;
         return 0;
@@ -237,7 +237,7 @@ export function sortBy(array, property, order = 'asc') {
  */
 export function filterBySearch(array, searchTerm, properties) {
     if (!searchTerm) return array;
-    
+
     const term = searchTerm.toLowerCase();
     return array.filter(item => {
         return properties.some(prop => {
@@ -276,11 +276,11 @@ export function calculateDistance(lat1, lon1, lat2, lon2) {
     const R = 6371; // Earth's radius in km
     const dLat = toRad(lat2 - lat1);
     const dLon = toRad(lon2 - lon1);
-    
+
     const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
               Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
               Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    
+
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
 }
@@ -322,11 +322,11 @@ export function capitalize(str) {
  */
 export function formatFileSize(bytes) {
     if (bytes === 0) return '0 Bytes';
-    
+
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    
+
     return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
 }
 
@@ -371,7 +371,7 @@ export function parseCSV(csv) {
     // This is a simple implementation, Papa Parse will be used for production
     const lines = csv.split('\n');
     const headers = lines[0].split(',').map(h => h.trim());
-    
+
     return lines.slice(1).map(line => {
         const values = line.split(',').map(v => v.trim());
         return headers.reduce((obj, header, index) => {
@@ -396,7 +396,7 @@ export function arrayToCSV(data, headers) {
             return `"${value.toString().replace(/"/g, '""')}"`;
         }).join(',');
     });
-    
+
     return [csvHeaders, ...csvRows].join('\n');
 }
 

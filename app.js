@@ -4,10 +4,10 @@
  */
 
 import { initDatabase } from './js/db.js';
-import { 
-    initNavigation, 
-    initOfflineIndicator, 
-    hideLoading, 
+import {
+    initNavigation,
+    initOfflineIndicator,
+    hideLoading,
     showError,
     onPageChange,
     renderPageContent,
@@ -25,37 +25,37 @@ import { checkBrowserSupport, logError } from './js/utils.js';
 async function initApp() {
     try {
         console.log('🚀 Initializing WICEN Event Manager...');
-        
+
         // Check browser support
         const support = checkBrowserSupport();
         if (!support.indexedDB) {
             throw new Error('Your browser does not support IndexedDB. Please use a modern browser.');
         }
-        
+
         // Initialize database
         console.log('📦 Initializing database...');
         await initDatabase();
-        
+
         // Initialize UI components
         console.log('🎨 Initializing UI...');
         initNavigation();
         initOfflineIndicator();
-        
+
         // Register page handlers
         registerPageHandlers();
-        
+
         // Check if first run
         await checkFirstRun();
-        
+
         // Load dashboard
         loadDashboard();
-        
+
         // Hide loading screen and show app
         hideLoading();
         document.getElementById('app').style.display = 'flex';
-        
+
         console.log('✅ Application initialized successfully');
-        
+
     } catch (error) {
         logError('App Initialization', error);
         showError(
@@ -94,13 +94,13 @@ async function checkFirstRun() {
  */
 function loadDashboard() {
     console.log('Loading Dashboard...');
-    
+
     setHeaderActions(`
         <button class="btn btn-primary" id="btn-create-event">
             <span>➕</span> Create New Event
         </button>
     `);
-    
+
     renderPageContent(`
         <div class="dashboard-container">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
@@ -173,7 +173,7 @@ function loadDashboard() {
             </div>
         </div>
     `);
-    
+
     // Attach event listeners
     attachDashboardListeners();
 }
@@ -186,28 +186,28 @@ function attachDashboardListeners() {
     const btnQuickImport = document.getElementById('btn-quick-import');
     const btnQuickTemplate = document.getElementById('btn-quick-template');
     const btnQuickEvent = document.getElementById('btn-quick-event');
-    
+
     if (btnCreateEvent) {
         btnCreateEvent.addEventListener('click', () => {
             console.log('Create event clicked');
             // Will navigate to events page
         });
     }
-    
+
     if (btnQuickImport) {
         btnQuickImport.addEventListener('click', () => {
             console.log('Quick import clicked');
             // Will navigate to volunteers page
         });
     }
-    
+
     if (btnQuickTemplate) {
         btnQuickTemplate.addEventListener('click', () => {
             console.log('Quick template clicked');
             // Will navigate to templates page
         });
     }
-    
+
     if (btnQuickEvent) {
         btnQuickEvent.addEventListener('click', () => {
             console.log('Quick event clicked');
@@ -219,52 +219,10 @@ function attachDashboardListeners() {
 /**
  * Load Volunteers page
  */
-function loadVolunteers() {
+async function loadVolunteers() {
     console.log('Loading Volunteers...');
-    
-    setHeaderActions(`
-        <button class="btn btn-outline" id="btn-import-volunteers">
-            <span>📥</span> Import CSV
-        </button>
-        <button class="btn btn-primary" id="btn-add-volunteer">
-            <span>➕</span> Add Volunteer
-        </button>
-    `);
-    
-    renderPageContent(`
-        <div class="volunteers-container">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">Volunteer Operators</h3>
-                    <div style="display: flex; gap: 1rem;">
-                        <input 
-                            type="text" 
-                            class="form-input" 
-                            placeholder="Search volunteers..." 
-                            id="search-volunteers"
-                            style="width: 300px;"
-                        >
-                        <select class="form-select" id="filter-role" style="width: 150px;">
-                            <option value="">All Roles</option>
-                            <option value="coordinator">Coordinators</option>
-                            <option value="operator">Operators</option>
-                            <option value="base">Base Station</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div id="volunteers-list">
-                        <p class="text-center text-muted" style="padding: 2rem;">
-                            No volunteers found. Click "Import CSV" or "Add Volunteer" to get started.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `);
-    
-    // This will be implemented in volunteers.js module
-    console.log('Volunteers page loaded (placeholder)');
+    const { loadVolunteersList } = await import('./js/volunteers.js');
+    await loadVolunteersList();
 }
 
 /**
@@ -272,7 +230,7 @@ function loadVolunteers() {
  */
 function loadTemplates() {
     console.log('Loading Templates...');
-    
+
     setHeaderActions(`
         <button class="btn btn-outline" id="btn-import-template">
             <span>📥</span> Import Template
@@ -281,7 +239,7 @@ function loadTemplates() {
             <span>➕</span> Create New Template
         </button>
     `);
-    
+
     renderPageContent(`
         <div class="templates-container">
             <div class="card">
@@ -305,7 +263,7 @@ function loadTemplates() {
             </div>
         </div>
     `);
-    
+
     console.log('Templates page loaded (placeholder)');
 }
 
@@ -314,13 +272,13 @@ function loadTemplates() {
  */
 function loadEvents() {
     console.log('Loading Events...');
-    
+
     setHeaderActions(`
         <button class="btn btn-primary" id="btn-create-event-page">
             <span>➕</span> Create New Event
         </button>
     `);
-    
+
     renderPageContent(`
         <div class="events-container">
             <div class="card">
@@ -352,7 +310,7 @@ function loadEvents() {
             </div>
         </div>
     `);
-    
+
     console.log('Events page loaded (placeholder)');
 }
 
@@ -361,9 +319,9 @@ function loadEvents() {
  */
 function loadExport() {
     console.log('Loading Export...');
-    
+
     setHeaderActions('');
-    
+
     renderPageContent(`
         <div class="export-container">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
@@ -431,7 +389,7 @@ function loadExport() {
             </div>
         </div>
     `);
-    
+
     console.log('Export page loaded (placeholder)');
 }
 

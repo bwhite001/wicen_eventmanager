@@ -19,30 +19,30 @@ export function initNavigation() {
     const navItems = document.querySelectorAll('.nav-item');
     const menuToggle = document.getElementById('btn-menu-toggle');
     const sidebar = document.getElementById('sidebar');
-    
+
     // Handle navigation clicks
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             const page = item.dataset.page;
             navigateTo(page);
-            
+
             // Close sidebar on mobile
             if (window.innerWidth <= 768) {
                 sidebar.classList.remove('active');
             }
         });
     });
-    
+
     // Handle menu toggle
     if (menuToggle) {
         menuToggle.addEventListener('click', () => {
             sidebar.classList.toggle('active');
         });
     }
-    
+
     // Close sidebar when clicking outside on mobile
     document.addEventListener('click', (e) => {
-        if (window.innerWidth <= 768 && 
+        if (window.innerWidth <= 768 &&
             sidebar.classList.contains('active') &&
             !sidebar.contains(e.target) &&
             !menuToggle.contains(e.target)) {
@@ -57,24 +57,24 @@ export function initNavigation() {
  */
 export function navigateTo(page) {
     currentPage = page;
-    
+
     // Update active nav item
     document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.toggle('active', item.dataset.page === page);
     });
-    
+
     // Update page title
     const pageTitle = document.getElementById('page-title');
     if (pageTitle) {
         pageTitle.textContent = formatPageTitle(page);
     }
-    
+
     // Clear page content
     const pageContent = document.getElementById('page-content');
     if (pageContent) {
         pageContent.innerHTML = '<div class="loading-spinner"></div>';
     }
-    
+
     // Call page change callback if registered
     if (pageChangeCallbacks[page]) {
         pageChangeCallbacks[page]();
@@ -128,7 +128,7 @@ let activeModal = null;
 export function showModal(options) {
     return new Promise((resolve) => {
         const container = document.getElementById('modal-container');
-        
+
         const modal = document.createElement('div');
         modal.className = 'modal';
         modal.innerHTML = `
@@ -148,19 +148,19 @@ export function showModal(options) {
                 </div>
             ` : ''}
         `;
-        
+
         container.innerHTML = '';
         container.appendChild(modal);
         container.classList.add('active');
-        
+
         activeModal = { modal, resolve, options };
-        
+
         // Handle button clicks
         modal.addEventListener('click', (e) => {
             const button = e.target.closest('[data-action]');
             if (button) {
                 const action = button.dataset.action;
-                
+
                 if (options.onAction) {
                     const result = options.onAction(action, modal);
                     if (result !== false) {
@@ -171,14 +171,14 @@ export function showModal(options) {
                 }
             }
         });
-        
+
         // Close on backdrop click
         container.addEventListener('click', (e) => {
             if (e.target === container && options.closeOnBackdrop !== false) {
                 closeModal('backdrop');
             }
         });
-        
+
         // Close on Escape key
         const escapeHandler = (e) => {
             if (e.key === 'Escape' && options.closeOnEscape !== false) {
@@ -209,13 +209,13 @@ function renderModalButtons(buttons) {
  */
 export function closeModal(result = 'close') {
     if (!activeModal) return;
-    
+
     const container = document.getElementById('modal-container');
     container.classList.remove('active');
-    
+
     activeModal.resolve(result);
     activeModal = null;
-    
+
     setTimeout(() => {
         container.innerHTML = '';
     }, 300);
@@ -236,7 +236,7 @@ export async function confirm(message, title = 'Confirm') {
             { label: 'Confirm', action: 'confirm', class: 'btn-primary' }
         ]
     });
-    
+
     return result === 'confirm';
 }
 
@@ -253,7 +253,7 @@ export async function alert(message, title = 'Alert', type = 'info') {
         warning: '⚠️',
         error: '❌'
     };
-    
+
     await showModal({
         title: `${icons[type]} ${title}`,
         content: `<p>${escapeHTML(message)}</p>`,
@@ -273,7 +273,7 @@ export async function alert(message, title = 'Alert', type = 'info') {
  */
 export function showToast(options) {
     const container = document.getElementById('toast-container');
-    
+
     const toast = document.createElement('div');
     toast.className = `toast ${options.type || 'info'}`;
     toast.innerHTML = `
@@ -284,14 +284,14 @@ export function showToast(options) {
         </div>
         <button class="toast-close">×</button>
     `;
-    
+
     container.appendChild(toast);
-    
+
     // Handle close button
     toast.querySelector('.toast-close').addEventListener('click', () => {
         removeToast(toast);
     });
-    
+
     // Auto-remove after duration
     const duration = options.duration !== undefined ? options.duration : 5000;
     if (duration > 0) {
@@ -410,7 +410,7 @@ export function showElementLoading(element) {
 export function getFormData(form) {
     const formData = new FormData(form);
     const data = {};
-    
+
     for (const [key, value] of formData.entries()) {
         // Handle checkboxes
         if (form.elements[key]?.type === 'checkbox') {
@@ -419,7 +419,7 @@ export function getFormData(form) {
             data[key] = value;
         }
     }
-    
+
     return data;
 }
 
@@ -458,15 +458,15 @@ export function clearForm(form) {
 export function showFieldError(field, message) {
     // Remove existing error
     clearFieldError(field);
-    
+
     // Add error class
     field.classList.add('error');
-    
+
     // Create error message
     const error = document.createElement('div');
     error.className = 'form-error';
     error.textContent = message;
-    
+
     // Insert after field
     field.parentNode.insertBefore(error, field.nextSibling);
 }
@@ -502,20 +502,20 @@ export function clearFormErrors(form) {
 export function validateForm(form, rules) {
     let isValid = true;
     clearFormErrors(form);
-    
+
     Object.keys(rules).forEach(fieldName => {
         const field = form.elements[fieldName];
         const rule = rules[fieldName];
-        
+
         if (!field) return;
-        
+
         // Required validation
         if (rule.required && !field.value.trim()) {
             showFieldError(field, rule.requiredMessage || 'This field is required');
             isValid = false;
             return;
         }
-        
+
         // Custom validation
         if (rule.validate && field.value) {
             const error = rule.validate(field.value);
@@ -525,7 +525,7 @@ export function validateForm(form, rules) {
             }
         }
     });
-    
+
     return isValid;
 }
 
@@ -546,7 +546,7 @@ export function renderTable(data, columns, options = {}) {
             ${options.emptyMessage || 'No data available'}
         </div>`;
     }
-    
+
     return `
         <div class="table-container">
             <table class="table">
@@ -580,17 +580,17 @@ export function renderTable(data, columns, options = {}) {
  */
 export function initOfflineIndicator() {
     const indicator = document.getElementById('offline-indicator');
-    
+
     window.addEventListener('online', () => {
         indicator.style.display = 'none';
         showSuccess('Back online', 'Connection Restored');
     });
-    
+
     window.addEventListener('offline', () => {
         indicator.style.display = 'flex';
         showWarning('You are offline. Changes will be saved locally.', 'Offline Mode');
     });
-    
+
     // Check initial state
     if (!navigator.onLine) {
         indicator.style.display = 'flex';
