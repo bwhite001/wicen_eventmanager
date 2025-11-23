@@ -39,7 +39,7 @@ export default [
   {
     ignores: [
       'node_modules/**',
-      'tmplate_htmls/**',
+      'templates/**',
       'docs/**',
       '*.min.js'
     ]

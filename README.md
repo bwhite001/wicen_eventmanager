@@ -90,12 +90,18 @@ wicen-event-manager/
 │   ├── events.js          # Event management
 │   ├── pdf-generator.js   # PDF generation
 │   └── import-export.js   # Import/export functionality
-├── tmplate_htmls/         # PDF template files
+├── templates/             # PDF template files
 │   ├── pdf-template-main.html
 │   ├── pdf-generator.js
 │   └── pdf-template-data-structure.js
 ├── docs/                  # Documentation
-├── TODO.md               # Development progress tracker
+│   ├── TODO.md           # Development progress tracker
+│   ├── Solution Design.md # Solution design document
+│   ├── userflow-volunteers.md
+│   ├── userflow-templates.md
+│   ├── userflow-events.md
+│   └── userflow-export.md
+├── tests/                 # Test suite
 └── README.md             # This file
 ```
 
@@ -162,7 +168,7 @@ Detailed user guides are available in the `docs/` directory:
 
 ### Development Status
 
-See [TODO.md](TODO.md) for current development progress.
+See [TODO.md](docs/TODO.md) for current development progress.
 
 **Current Status:** Phase 1 Complete ✅
 - ✅ Core foundation and project structure
@@ -222,8 +228,7 @@ The project uses GitHub Actions for continuous integration and deployment:
 
 This is a custom application for WICEN operations. For modifications or enhancements, please:
 
-1. Review the [Solution Design](Solution%20Design.md)
-2. Check [TODO.md](TODO.md) for planned features
+1. Review the [Solution Design](docs/Solution%20Design.md)
 3. Test thoroughly in offline mode
 4. Ensure data privacy is maintained
 
