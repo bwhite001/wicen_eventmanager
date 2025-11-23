@@ -178,22 +178,22 @@ ALL STATIONS WILL LOG IN:
 
 Base Station - Enoggera Reservoir
 GPS: -27.4450, 152.9500
-Operators: VK4PMC (Paul), VK4GJW (Greg)
+Operators: VK4ABC (John), VK4DEF (Jane)
 Frequency: 147.125 MHz + offset
 
 ┌──────────────────────────────────────────────┐
 │ Checkpoint │ Location      │ Operators       │
 ├────────────┼───────────────┼─────────────────┤
-│ CP1        │ Centre Road   │ VK4ACF (Rod),   │
-│            │ 5km           │ VK4BRW          │
-│            │               │ (Brandon),      │
-│            │               │ VK4SQL (Stephen)│
+│ CP1        │ Centre Road   │ VK4GHI (Bob),   │
+│            │ 5km           │ VK4JKL (Alice), │
+│            │               │ VK4MNO          │
+│            │               │ (Charlie)       │
 │            │ GPS:          │                 │
 │            │ -27.433314,   │ Cross-band:     │
 │            │ 152.89037     │ 439.025 MHz     │
 ├────────────┼───────────────┼─────────────────┤
-│ CP1A       │ Centre Road   │ VK4SIR (Peter), │
-│            │ (Hell Hole)   │ VK4DJM (David)  │
+│ CP1A       │ Centre Road   │ VK4PQR (David), │
+│            │ (Hell Hole)   │ VK4STU (Eve)    │
 │            │ 9.6km         │                 │
 │            │ GPS:          │                 │
 │            │ -27.44370,    │ Cross-band:     │
@@ -225,13 +225,13 @@ SAFETY REQUIREMENTS:
 EMERGENCY CONTACTS:
 
 Event Organizer:
-   Paul Vennels
-   Phone: 0407 584 704
+   Event Coordinator
+   Phone: 0400000000
 
 WICEN Coordinator:
-   Paul McDonald (VK4PMC)
-   Phone: 0434 052 206
-   Email: VK4PMCPaul@outlook.com
+   John Doe (VK4ABC)
+   Phone: 0400000001
+   Email: coordinator@example.com
 
 Emergency Services: 000
    Use for life-threatening emergencies only
@@ -265,9 +265,9 @@ DIRECTIONS FROM BASE:
 CROSS-BAND FREQUENCY: 439.025 MHz
 
 OPERATORS ASSIGNED:
-   VK4ACF (Rod) - Primary
-   VK4BRW (Brandon)
-   VK4SQL (Stephen)
+   VK4GHI (Bob) - Primary
+   VK4JKL (Alice)
+   VK4MNO (Charlie)
 
 NOTES:
    Gate code: 5198
@@ -363,13 +363,13 @@ Brisbane-Trail-Marathon-2025-Contacts.csv
 
 ```csv
 checkpoint,callsign,firstName,lastName,email,phone,role
-Base,VK4PMC,Paul,McDonald,VK4PMCPaul@outlook.com,0434052206,coordinator
-Base,VK4GJW,Greg,Wilson,greg@example.com,0412345678,operator
-CP1,VK4ACF,Rod,Smith,rod@example.com,0423456789,primary
-CP1,VK4BRW,Brandon,Jones,brandon@example.com,0434567890,operator
-CP1,VK4SQL,Stephen,Lewis,stephen@example.com,0445678901,operator
-CP1A,VK4SIR,Peter,Davis,peter@example.com,0456789012,operator
-CP1A,VK4DJM,David,Miller,david@example.com,0467890123,operator
+Base,VK4ABC,John,Doe,user1@example.com,0400000001,coordinator
+Base,VK4DEF,Jane,Smith,user2@example.com,0400000002,operator
+CP1,VK4GHI,Bob,Johnson,user3@example.com,0400000003,primary
+CP1,VK4JKL,Alice,Brown,user4@example.com,0400000004,operator
+CP1,VK4MNO,Charlie,Davis,user5@example.com,0400000005,operator
+CP1A,VK4PQR,David,Wilson,user6@example.com,0400000006,operator
+CP1A,VK4STU,Eve,Garcia,user7@example.com,0400000007,operator
 ```
 
 **Use for:**
@@ -381,13 +381,13 @@ CP1A,VK4DJM,David,Miller,david@example.com,0467890123,operator
 ### Text Format (Email List)
 
 ```
-VK4PMCPaul@outlook.com
-greg@example.com
-rod@example.com
-brandon@example.com
-stephen@example.com
-peter@example.com
-david@example.com
+user1@example.com
+user2@example.com
+user3@example.com
+user4@example.com
+user5@example.com
+user6@example.com
+user7@example.com
 ```
 
 **Use for:**
@@ -405,11 +405,11 @@ david@example.com
   "operators": [
     {
       "checkpoint": "Base",
-      "callsign": "VK4PMC",
-      "firstName": "Paul",
-      "lastName": "McDonald",
-      "email": "VK4PMCPaul@outlook.com",
-      "phone": "0434052206",
+      "callsign": "VK4ABC",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "user1@example.com",
+      "phone": "0400000001",
       "role": "coordinator"
     }
   ]
@@ -497,10 +497,10 @@ me immediately.
 See you on event day!
 
 73,
-Paul McDonald (VK4PMC)
+John Doe (VK4ABC)
 WICEN Coordinator
-Phone: 0434 052 206
-Email: VK4PMCPaul@outlook.com
+Phone: 0400000001
+Email: coordinator@example.com
 ```
 
 ---
@@ -547,8 +547,8 @@ Files included:
 2. Contacts.csv - CONFIDENTIAL, for coordinator use only
 
 For questions, contact:
-Paul McDonald (VK4PMC)
-VK4PMCPaul@outlook.com
+John Doe (VK4ABC)
+coordinator@example.com
 ```
 
 ---

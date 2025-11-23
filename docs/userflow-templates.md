@@ -263,14 +263,14 @@ Click **"+ Add Checkpoint"**
 │ Emergency Contacts:           [+ Add Contact]    │
 │                                                  │
 │ 1. Event Organizer                               │
-│    Name: [Paul Vennels_______]                   │
-│    Phone: [0407 584 704______]                   │
+│    Name: [Event Coordinator__]                   │
+│    Phone: [0400000000________]                   │
 │    [✎ Edit] [🗑 Remove]                          │
 │                                                  │
 │ 2. WICEN Coordinator                             │
-│    Name: [Paul McDonald (VK4PMC)]                │
-│    Phone: [0434 052 206______]                   │
-│    Email: [VK4PMCPaul@outlook.com]               │
+│    Name: [John Doe (VK4ABC)__]                   │
+│    Phone: [0400000001________]                   │
+│    Email: [coordinator@example.com]              │
 │    [✎ Edit] [🗑 Remove]                          │
 │                                                  │
 │ 3. Emergency Services                            │

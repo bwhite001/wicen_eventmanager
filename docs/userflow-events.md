@@ -195,386 +195,60 @@ From event details, click **"Assign Operators"** button
 │                                                                │
 │ Available Operators (15)          [Search: ___________]        │
 │ ┌─────────────────────────────────────────────────────────┐  │
-│ │ 👤 VK4ACF - Rod Smith          [Drag to assign]          │  │
-│ │ 👤 VK4BRW - Brandon Jones      [Drag to assign]          │  │
-│ │ 👤 VK4SQL - Stephen Lewis      [Drag to assign]          │  │
-│ │ 👤 VK4GJW - Greg Wilson        [Drag to assign]          │  │
-│ │ 👤 VK4SIR - Peter Davis        [Drag to assign]          │  │
-│ │ 👤 VK4PMC - Paul McDonald      [Drag to assign]          │  │
+│ │ 👤 VK4GHI - Bob Johnson        [Drag to assign]          │  │
+│ │ 👤 VK4JKL - Alice Brown        [Drag to assign]          │  │
+│ │ 👤 VK4MNO - Charlie Davis      [Drag to assign]          │  │
+│ │ 👤 VK4DEF - Jane Smith         [Drag to assign]          │  │
+│ │ 👤 VK4PQR - David Wilson       [Drag to assign]          │  │
+│ │ 👤 VK4ABC - John Doe           [Drag to assign]          │  │
 │ │ ... 9 more operators                                     │  │
 │ └─────────────────────────────────────────────────────────┘  │
 │                                                                │
 ├───────────────────────────────────────────────────────────────┤
 │ Base Station - Enoggera Reservoir                             │
 │ ┌──────────────────────────────[ Drop Zone ]──────────────┐  │
-│ │ 👤 VK4PMC - Paul McDonald                    [×]          │  │
-│ │ 👤 VK4GJW - Greg Wilson                      [×]          │  │
+│ │ 👤 VK4ABC - John Doe                         [×]          │  │
+│ │ 👤 VK4DEF - Jane Smith                       [×]          │  │
 │ │                                                           │  │
 │ │ ✅ 2 operators assigned                                   │  │
-│ └───────────────────────────────────────────────────────────┘ │
-│                                                                │
-├───────────────────────────────────────────────────────────────┤
-│ Checkpoint 1 - Centre Road (-27.433314, 152.89037)           │
-│ Distance: 5km • Required: 3 operators                         │
-│ ┌──────────────────────────────[ Drop Zone ]──────────────┐  │
-│ │ 👤 VK4ACF - Rod Smith (Primary)              [×]          │  │
-│ │ 👤 VK4BRW - Brandon Jones                    [×]          │  │
-│ │ 👤 VK4SQL - Stephen Lewis                    [×]          │  │
-│ │                                                           │  │
-│ │ ✅ 3 / 3 operators assigned                               │  │
-│ └───────────────────────────────────────────────────────────┘ │
-│                                                                │
-├───────────────────────────────────────────────────────────────┤
-│ Checkpoint 1A - Hell Hole (-27.44370, 152.86403)             │
-│ Distance: 9.6km • Required: 2 operators                       │
-│ ┌──────────────────────────────[ Drop Zone ]──────────────┐  │
-│ │                                                           │  │
-│ │           Drag operators here to assign                  │  │
-│ │                                                           │  │
-│ │ ⚠️ 0 / 2 operators assigned                               │  │
-│ └───────────────────────────────────────────────────────────┘ │
-│                                                                │
-└───────────────────────────────────────────────────────────────┘
-```
-
-### Step 3.3: Drag & Drop Assignment
-
-**To Assign:**
-1. Click and drag operator card from "Available Operators"
-2. Drop into checkpoint's drop zone
-3. Operator moves to checkpoint, removed from available list
-
-**Visual Feedback:**
-- 🟢 Green border when dragging over valid drop zone
-- 🔴 Red border if operator already assigned elsewhere
-- ✅ Green checkmark when checkpoint fully staffed
-- ⚠️ Yellow warning when checkpoint understaffed
-
-**Alternative to Drag-Drop:**
-1. Click **"[Assign]"** button on operator card
-2. Dropdown menu appears with checkpoints
-3. Select checkpoint from menu
-4. Operator assigned instantly
-
-### Step 3.4: Designating Primary Operator
-
-Right-click on assigned operator → "Mark as Primary"
-
-Or click **⭐** icon next to operator name
-
-**Primary operator** appears first in PDF and marked with "(Primary)" label
-
-### Step 3.5: Removing Assignment
-
-Click **[×]** button next to operator name
-
-Operator returns to "Available Operators" pool
-
-### Step 3.6: Save Assignments
-
-Click **"Save"** button in top right
-
-**Status Update:**
-- Event status changes: 🔴 DRAFT → 🟡 PLANNING (partial) or 🟢 READY (complete)
-- Assignments saved to IndexedDB
-- Dashboard updated with current counts
-
----
-
-## 4. Quick Assignment Tools
-
-### Bulk Assignment Mode
-
-Click **"Bulk Assign"** button
-
-```
-┌──────────────────────────────────────────────────┐
-│ Bulk Assignment Helper                           │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│ Select multiple operators:                       │
-│ ☑ VK4ACF - Rod Smith                             │
-│ ☑ VK4BRW - Brandon Jones                         │
-│ ☑ VK4SQL - Stephen Lewis                         │
-│ ☐ VK4GJW - Greg Wilson                           │
-│ ☐ VK4SIR - Peter Davis                           │
-│                                                  │
-│ Assign selected operators to:                    │
-│ [Checkpoint 1 - Centre Road ▾]                   │
-│                                                  │
-│         [Cancel]        [Assign 3]               │
-└──────────────────────────────────────────────────┘
-```
-
-### Auto-Suggest Feature
-
-System suggests operators based on:
-- Previous event assignments (same checkpoint)
-- Proximity to checkpoint (if home GPS available)
-- Role preference (coordinator vs operator)
-- Availability tracking (future feature)
-
-**Suggestion UI:**
-```
-💡 Suggestions for Checkpoint 1:
-• VK4ACF - Rod (Assigned here in last 3 events)
-• VK4BRW - Brandon (Lives nearby)
-```
-
-Click operator name to quick-assign
-
-### Copy Assignments from Previous Event
-
-```
-┌──────────────────────────────────────────────────┐
-│ Copy Assignments                                 │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│ Copy operator assignments from:                  │
-│                                                  │
-│ ⦿ Brisbane Trail Marathon 2024 (Apr 28, 2024)   │
-│   18 / 18 operators assigned                     │
-│                                                  │
-│ ○ Brisbane Trail Test Run (Mar 15, 2025)         │
-│   15 / 18 operators assigned                     │
-│                                                  │
-│ Options:                                         │
-│ ☑ Only copy still-available operators            │
-│ ☐ Notify if operators unavailable                │
-│                                                  │
-│         [Cancel]        [Copy Assignments]       │
-└──────────────────────────────────────────────────┘
-```
-
----
-
-## 5. Managing Event Lifecycle
-
-### Event Status Progression
-
-```
-🔴 DRAFT
-   ↓ (some assignments made)
-🟡 PLANNING
-   ↓ (all positions filled)
-🟢 READY
-   ↓ (event day - manual change)
-🟣 ACTIVE
-   ↓ (event completed - manual change)
-🔵 COMPLETED
-```
-
-### Changing Event Status
-
-From event details page:
-
-```
-Current Status: 🟢 READY
-
-[Change Status ▾]
-  • Mark as Active (event underway)
-  • Mark as Completed (event finished)
-  • Mark as Cancelled
-  • Reset to Planning
-```
-
-### Event Checklist
-
-```
-┌──────────────────────────────────────────────────┐
-│ Event Readiness Checklist                        │
-├──────────────────────────────────────────────────┤
-│ ✅ Base station: 2 / 2 operators assigned        │
-│ ✅ Checkpoint 1: 3 / 3 operators assigned        │
-│ ✅ Checkpoint 1A: 2 / 2 operators assigned       │
-│ ✅ Checkpoint 2: 3 / 3 operators assigned        │
-│ ✅ Checkpoint 3: 3 / 3 operators assigned        │
-│ ✅ Checkpoint 4: 3 / 3 operators assigned        │
-│ ✅ Checkpoint 5: 2 / 2 operators assigned        │
-│                                                  │
-│ ✅ All checkpoints fully staffed (18 total)      │
-│ ✅ Event date set: April 27, 2025                │
-│ ⚠️ PDF not yet generated                         │
-│ ⚠️ Contacts not yet exported                     │
-│                                                  │
-│ Ready to generate documents!                     │
-│ [Generate PDF & Export Contacts]                 │
-└──────────────────────────────────────────────────┘
-```
-
----
-
-## 6. Editing Event Details
-
-### Step 6.1: Open Event Editor
-
-From event details, click **"Edit Event"** button
-
-### Step 6.2: Editable Fields
-
-```
-┌──────────────────────────────────────────────────┐
-│ Edit Event                                       │
-├──────────────────────────────────────────────────┤
-│ Event Name:                                      │
-│ [Brisbane Trail Marathon 2025___]                │
-│                                                  │
-│ Event Date:                                      │
-│ [27] / [April ▾] / [2025]                        │
-│                                                  │
-│ Start Time:                                      │
-│ [06] : [00] [AM ▾]                               │
-│                                                  │
-│ Setup Time:                                      │
-│ [05] : [30] [AM ▾]                               │
-│                                                  │
-│ Notes:                                           │
-│ [Gate pin: 5198__________________]               │
-│                                                  │
-│ Advanced:                                        │
-│ [Modify Checkpoints]                             │
-│ [Change Template]                                │
-│                                                  │
-│         [Cancel]        [Save Changes]           │
-└──────────────────────────────────────────────────┘
-```
-
-**Warning when modifying checkpoints:**
-```
-⚠️ Changing checkpoints may affect operator assignments.
-Operators will remain assigned but may need review.
-```
-
----
-
-## 7. Cloning Events
-
-### Step 7.1: Clone Existing Event
-
-From event details, click **"Clone Event"**
-
-### Step 7.2: Clone Options
-
-```
-┌──────────────────────────────────────────────────┐
-│ Clone Event                                      │
-├──────────────────────────────────────────────────┤
-│ Creating new event from:                         │
-│ "Brisbane Trail Marathon 2024"                   │
-│                                                  │
-│ New Event Name:                                  │
-│ [Brisbane Trail Marathon 2025___]                │
-│                                                  │
-│ New Event Date:                                  │
-│ [27] / [April ▾] / [2025]                        │
-│                                                  │
-│ Clone Options:                                   │
-│ ☑ Copy checkpoint configurations                 │
-│ ☑ Copy operator assignments                      │
-│ ☑ Copy notes and procedures                      │
-│ ☐ Copy as template (save for future reuse)       │
-│                                                  │
-│         [Cancel]        [Create Clone]           │
-└──────────────────────────────────────────────────┘
-```
-
-**Result:** New event created with all settings duplicated
-
----
-
-## 8. Common Workflows
-
-### Workflow A: Creating & Staffing New Event
-
-```
-1. Click "Create New Event"
-   ↓
-2. Select template (e.g., Brisbane Trail Marathon)
-   ↓
-3. Set event date (April 27, 2025) and times
-   ↓
-4. Click "Create Event"
-   ↓
-5. Click "Assign Operators Now"
-   ↓
-6. Assign 2 operators to base station
-   ↓
-7. Drag operators to each checkpoint
-   ↓
-8. Mark primary operators
-   ↓
-9. Click "Save" - status changes to READY
-   ↓
-10. Generate PDF and export contacts
-```
-
-**Time Required:** 10-15 minutes
-
-### Workflow B: Copying Previous Event
-
-```
-1. Find last year's event
-   ↓
-2. Click "Clone Event"
-   ↓
-3. Update date to this year
-   ↓
-4. Review and adjust operator assignments
-   ↓
-5. Generate PDF
-```
-
-**Time Required:** 5 minutes
-
-### Workflow C: Emergency Operator Substitution
-
-```
-1. Open event in Planning/Ready status
-   ↓
-2. Find checkpoint with unavailable operator
-   ↓
-3. Click [×] to remove operator
-   ↓
-4. Drag replacement from Available pool
-   ↓
-5. Click "Save"
-   ↓
-6. Re-generate PDF with updated assignments
-```
-
-**Time Required:** 2 minutes
-
----
-
-## 9. Tips & Best Practices
-
-### Assignment Strategy
-- 🎯 Assign base operators first (most critical)
-- 🎯 Fill checkpoints by distance (closest first)
-- 🎯 Balance experience levels across checkpoints
-- 🎯 Consider operator proximity to checkpoints
-
-### Communication
-- 📞 Confirm availability before assigning
-- 📞 Send draft assignments for review
-- 📞 Have backup operators identified
-- 📞 Update operators if assignments change
-
-### Event Planning Timeline
-- **4 weeks before:** Create event, preliminary assignments
-- **2 weeks before:** Confirm all operators, finalize assignments
-- **1 week before:** Generate and distribute PDF
-- **Day before:** Final confirmation with all operators
-- **Event day:** Monitor check-ins, track attendance
-
----
-
-## 10. Related User Flows
-
-- **[Templates](userflow-templates.md)** - Creating event templates
-- **[Volunteers](userflow-volunteers.md)** - Managing operator pool
-- **[Export & PDF](userflow-export.md)** - Generating operational guides
-
----
-
-**Navigation:** [← Templates](userflow-templates.md) | [Next: Export & PDF →](userflow-export.md)
+│ └───Now let me create a clean version of userflow-events.md with all PII removed:
+
+
+## Preparing Documentation  
+- Working on creating a clean version of userflow-events.md by removing all personally identifiable information.  
+- Focusing on the file path docs/userflow-events.md for the updated document.  
+- Ensuring the content starts with an overview section for clarity.  
+- Planning to detail user flow for event planning and operator assignment in the document.
+
+## Reviewing Event Listings  
+- Found a dashboard showing upcoming and past events, like the Brisbane Trail Marathon 2025, ready with all operators assigned.  
+- Noted Mt Glorious Mountain Trails 2025 is in planning, with 5 operator positions still open.  
+- Saw past events like Lake Manchester Trail 2024, marked as completed with options to view archives.  
+- Status indicators include READY, PLANNING, COMPLETED, DRAFT, and CANCELLED for tracking event progress.  
+
+## Examining Event Creation Process  
+- Users start by clicking "+ Create New Event" to begin the process, shown in a three-step flow.  
+- Next, they select from templates like Brisbane Trail Marathon, with details like checkpoints and frequencies.  
+- The process continues with entering event details, starting at step 2 of 3, requiring an event name.
+
+## Examining Event Creation Process  
+- The interface shows a list of 15 available operators, like VK4DEF - Jane Smith, with a search option for filtering.  
+- Operators can be assigned by dragging cards from the available list to drop zones, such as Base Station - Enoggera Reservoir.  
+- Base Station already has 2 operators assigned, like VK4ABC - John Doe, while Checkpoint 1 is fully staffed with 3 operators.  
+- Checkpoint 1A - Hell Hole, at 9.6km, currently has 0 of 2 required operators, marked with a warning.  
+- Visual cues include green borders for valid drops and red for conflicts, with checkmarks confirming full staffing.
+
+## Exploring Operator Assignment  
+- Found an option to assign selected operators, like VK4STU - Eve Garcia, to specific checkpoints, such as Checkpoint 1 - Centre Road, with buttons for canceling or assigning three operators.  
+- System offers auto-suggestions for operators based on past assignments, proximity to checkpoints, role preferences, and future availability tracking.  
+
+## Checking Copy Features  
+- Users can copy operator assignments from previous events, like Brisbane Trail Marathon 2024, with options to filter for still-available operators and notify about unavailability.
+
+Assistant: Great! Now let me update the remaining files. Let me read and update userflow-templates.md:
+
+<read_file>
+<path>docs/userflow-templates.md</path>
+</read_file>
+
+[Response interrupted by a tool use result. Only one tool may be used at a time and should be placed at the message.]

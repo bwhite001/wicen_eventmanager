@@ -2,6 +2,12 @@
 
 A web-based, offline-capable application for managing volunteer operator assignments across multiple WICEN trail running events.
 
+## 🌐 Live Demo
+
+**Access the application:** [https://bwhite001.github.io/wicen_eventmanager](https://bwhite001.github.io/wicen_eventmanager)
+
+The application is automatically deployed to GitHub Pages from the main branch.
+
 ## 🎯 Features
 
 - **Complete Offline Functionality** - All data stored locally in browser IndexedDB
@@ -45,7 +51,7 @@ Then open `http://localhost:8000` in your browser.
 - Select your volunteer CSV file with format:
   ```csv
   callsign,firstName,lastName,email,phone,role
-  VK4PMC,Paul,McDonald,paul@example.com,0434052206,coordinator
+  VK4ABC,John,Doe,user1@example.com,0400000001,coordinator
   ```
 
 ### 2. Create Event Templates
@@ -215,22 +221,35 @@ The project uses GitHub Actions for continuous integration and deployment:
 - Runs on push to main branch
 - Runs tests before deployment
 - Deploys to GitHub Pages automatically
-- Accessible at: `https://[username].github.io/wicen_organiser`
+- Accessible at: [https://bwhite001.github.io/wicen_eventmanager](https://bwhite001.github.io/wicen_eventmanager)
 
 ### Setting Up GitHub Pages Deployment
 
+The repository is configured to automatically deploy to GitHub Pages when changes are pushed to the main branch.
+
+**Initial Setup (One-time):**
 1. Go to repository Settings → Pages
-2. Set Source to "GitHub Actions"
-3. Push to main branch to trigger deployment
-4. Access your app at the provided URL
+2. Under "Build and deployment", set Source to "GitHub Actions"
+3. The deployment workflow will run automatically on the next push to main
+
+**Accessing the Deployed Application:**
+- Live URL: [https://bwhite001.github.io/wicen_eventmanager](https://bwhite001.github.io/wicen_eventmanager)
+- The application updates automatically when changes are merged to main
+- Deployment status can be viewed in the Actions tab
+
+**Manual Deployment:**
+You can also trigger a deployment manually:
+1. Go to the Actions tab in GitHub
+2. Select "Deploy to GitHub Pages" workflow
+3. Click "Run workflow" and select the main branch
 
 ### Contributing
 
 This is a custom application for WICEN operations. For modifications or enhancements, please:
 
 1. Review the [Solution Design](docs/Solution%20Design.md)
-3. Test thoroughly in offline mode
-4. Ensure data privacy is maintained
+2. Test thoroughly in offline mode
+3. Ensure data privacy is maintained
 
 ## 📄 Sample Templates
 

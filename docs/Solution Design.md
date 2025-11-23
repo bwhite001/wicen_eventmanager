@@ -36,11 +36,11 @@ This solution design outlines a web-based, locally-operated application for mana
 
 {  
 id: "uuid",  
-callsign: "VK4PMC", // Primary identifier  
-firstName: "Paul",  
-lastName: "McDonald",  
-email: "<VK4PMCPaul@outlook.com>",  
-phone: "0434052206",  
+callsign: "VK4ABC", // Primary identifier  
+firstName: "John",  
+lastName: "Doe",  
+email: "user1@example.com",  
+phone: "0400000001",  
 role: "coordinator", // coordinator | operator | base  
 active: true,  
 notes: "",  
@@ -113,15 +113,15 @@ safetyRequirements: \[
 emergencyContacts: \[  
 {  
 role: "Event Organizer",  
-name: "Paul Vennels",  
-phone: "0407 584 704"  
+name: "Event Coordinator",  
+phone: "0400000000"  
 },  
 {  
 role: "WICEN Coordinator",  
-name: "Paul McDonald",  
-callsign: "VK4PMC",  
-phone: "0434 052 206",  
-email: "<VK4PMCPaul@outlook.com>"  
+name: "John Doe",  
+callsign: "VK4ABC",  
+phone: "0400000001",  
+email: "coordinator@example.com"  
 }  
 \],  
 createdAt: "2025-01-15T10:00:00Z",  
@@ -148,14 +148,14 @@ checkpointId: "cp1",
 operators: \[  
 {  
 volunteerId: "uuid-ref",  
-callsign: "VK4ACF",  
-name: "Rod",  
+callsign: "VK4DEF",  
+name: "Jane",  
 role: "primary"  
 },  
 {  
 volunteerId: "uuid-ref",  
-callsign: "VK4BRW",  
-name: "Brandon",  
+callsign: "VK4GHI",  
+name: "Bob",  
 role: "secondary"  
 }  
 \]  
@@ -164,8 +164,8 @@ role: "secondary"
 <br/>baseStationOperators: \[  
 {  
 volunteerId: "uuid-ref",  
-callsign: "VK4PMC",  
-name: "Paul"  
+callsign: "VK4ABC",  
+name: "John"  
 }  
 \],  
 <br/>notes: "Gate pin: 5198",  
@@ -208,16 +208,16 @@ updatedAt: "2025-01-15T10:00:00Z"
 ├─────────────────────────────────────────────────────────┤  
 │ Callsign │ Name │ Phone │ Email │ Actions│  
 ├───────────┼───────────────┼───────────────┼─────────────┼────────┤  
-│ VK4PMC │ Paul McDonald │ 0434052206 │ VK4PMC... │ ✎ 🗑 │  
-│ VK4GJW │ Greg │ 0412345678 │ greg@... │ ✎ 🗑 │  
-│ VK4ACF │ Rod │ 0423456789 │ rod@... │ ✎ 🗑 │  
+│ VK4ABC │ John Doe │ 0400000001 │ user1@... │ ✎ 🗑 │  
+│ VK4DEF │ Jane Smith │ 0400000002 │ user2@... │ ✎ 🗑 │  
+│ VK4GHI │ Bob Johnson │ 0400000003 │ user3@... │ ✎ 🗑 │  
 └─────────────────────────────────────────────────────────┘  
 
 **CSV Import Format:**
 
 callsign,firstName,lastName,email,phone,role  
-VK4PMC,Paul,McDonald,<VK4PMCPaul@outlook.com>,0434052206,coordinator  
-VK4GJW,Greg,Wilson,<greg@example.com>,0412345678,operator  
+VK4ABC,John,Doe,user1@example.com,0400000001,coordinator  
+VK4DEF,Jane,Smith,user2@example.com,0400000002,operator  
 
 **3.2.3 Event Templates**
 
@@ -278,19 +278,19 @@ VK4GJW,Greg,Wilson,<greg@example.com>,0412345678,operator
 │ Base Station - Enoggera Reservoir │  
 │ ┌─────────────────────────────────────┐ │  
 │ │ Assigned: │ Available Operators: │  
-│ │ • VK4PMC (Paul) │ ┌──────────────────┐ │  
-│ │ • VK4GJW (Greg) │ │ VK4ACF (Rod) │ │  
-│ │ │ │ VK4BRW (Brandon) │ │  
-│ │ \[+ Assign Operator ▾\] │ │ VK4SIR (Peter) │ │  
+│ │ • VK4ABC (John) │ ┌──────────────────┐ │  
+│ │ • VK4DEF (Jane) │ │ VK4GHI (Bob) │ │  
+│ │ │ │ VK4JKL (Alice) │ │  
+│ │ \[+ Assign Operator ▾\] │ │ VK4MNO (Charlie) │ │  
 │ └─────────────────────────────────────┘ └──────────────────┘ │  
 ├───────────────────────────────────────────────────────────────┤  
 │ Checkpoint 1 - Centre Road │  
 │ GPS: -27.433314, 152.89037 | Required: 3 operators │  
 │ ┌─────────────────────────────────────┐ │  
 │ │ Assigned: │ Drag operators or │  
-│ │ • VK4ACF (Rod) - Primary │ click to assign │  
-│ │ • VK4BRW (Brandon) │ │  
-│ │ • VK4SQL (Stephen) │ ⚠ Needs 0 more │  
+│ │ • VK4GHI (Bob) - Primary │ click to assign │  
+│ │ • VK4JKL (Alice) │ │  
+│ │ • VK4MNO (Charlie) │ ⚠ Needs 0 more │  
 │ │ \[+ Assign Operator ▾\] │ │  
 │ └─────────────────────────────────────┘ │  
 ├───────────────────────────────────────────────────────────────┤  
@@ -383,10 +383,10 @@ Checkpoint | Location | Operators | GPS Coordinates
 **CSV Contact Export Format:**
 
 checkpoint,callsign,firstName,lastName,email,phone  
-Base,VK4PMC,Paul,McDonald,<VK4PMCPaul@outlook.com>,0434052206  
-Base,VK4GJW,Greg,Wilson,<greg@example.com>,0412345678  
-CP1,VK4ACF,Rod,Smith,<rod@example.com>,0423456789  
-CP1,VK4BRW,Brandon,Jones,<brandon@example.com>,0434567890  
+Base,VK4ABC,John,Doe,user1@example.com,0400000001  
+Base,VK4DEF,Jane,Smith,user2@example.com,0400000002  
+CP1,VK4GHI,Bob,Johnson,user3@example.com,0400000003  
+CP1,VK4JKL,Alice,Brown,user4@example.com,0400000004  
 
 **4\. Application Workflow**
 
@@ -776,14 +776,4 @@ This solution provides a **comprehensive, offline-capable web application** for 
 - **Privacy protection** (separate contact exports)
 - **Portability** (single HTML file or simple hosting)
 
-The application streamlines the current manual process while maintaining the proven structure of the existing operational guides, enabling Paul and the WICEN coordination team to efficiently manage volunteer assignments and generate professional documentation for trail running events.  
-
-⁂
-
-- Lake-Manchester-Trails-2025-Opertor-Instruction.pdf
-
-- Opertor-Insructions-Brisbane-Trails-Marathon-27-April-2025.pdf
-
-- Pinnacles-Classic-2025-Operator-Instruction.pdf
-
-- WICEN-Mt-Glorious-Trail-2025.pdf
+The application streamlines the current manual process while maintaining the proven structure of the existing operational guides, enabling the WICEN coordination team to efficiently manage volunteer assignments and generate professional documentation for trail running events.

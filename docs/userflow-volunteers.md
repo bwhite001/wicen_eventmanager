@@ -30,15 +30,15 @@ Create a CSV file with the following format:
 
 ```csv
 callsign,firstName,lastName,email,phone,role
-VK4PMC,Paul,McDonald,VK4PMCPaul@outlook.com,0434052206,coordinator
-VK4GJW,Greg,Wilson,greg@example.com,0412345678,operator
-VK4ACF,Rod,Smith,rod@example.com,0423456789,operator
-VK4BRW,Brandon,Jones,brandon@example.com,0434567890,operator
-VK4SQL,Stephen,Lewis,stephen@example.com,0445678901,operator
+VK4ABC,John,Doe,user1@example.com,0400000001,coordinator
+VK4DEF,Jane,Smith,user2@example.com,0400000002,operator
+VK4GHI,Bob,Johnson,user3@example.com,0400000003,operator
+VK4JKL,Alice,Brown,user4@example.com,0400000004,operator
+VK4MNO,Charlie,Davis,user5@example.com,0400000005,operator
 ```
 
 **Required Fields:**
-- `callsign` - Must be unique (e.g., VK4PMC)
+- `callsign` - Must be unique (e.g., VK4ABC)
 - `firstName` - Operator's first name
 - `lastName` - Operator's last name
 
@@ -162,11 +162,11 @@ Click **"Add Volunteer"** button
 ├───────────────────────────────────────────────────────────────────┤
 │ Callsign │ Name              │ Phone        │ Email        │ Actions│
 ├──────────┼───────────────────┼──────────────┼──────────────┼───────┤
-│ VK4PMC   │ Paul McDonald     │ 0434052206   │ VK4PMC...   │ ✎ 🗑  │
-│ VK4GJW   │ Greg Wilson       │ 0412345678   │ greg@...    │ ✎ 🗑  │
-│ VK4ACF   │ Rod Smith         │ 0423456789   │ rod@...     │ ✎ 🗑  │
-│ VK4BRW   │ Brandon Jones     │ 0434567890   │ brandon@... │ ✎ 🗑  │
-│ VK4SQL   │ Stephen Lewis     │ 0445678901   │ stephen@... │ ✎ 🗑  │
+│ VK4ABC   │ John Doe          │ 0400000001   │ user1@...   │ ✎ 🗑  │
+│ VK4DEF   │ Jane Smith        │ 0400000002   │ user2@...   │ ✎ 🗑  │
+│ VK4GHI   │ Bob Johnson       │ 0400000003   │ user3@...   │ ✎ 🗑  │
+│ VK4JKL   │ Alice Brown       │ 0400000004   │ user4@...   │ ✎ 🗑  │
+│ VK4MNO   │ Charlie Davis     │ 0400000005   │ user5@...   │ ✎ 🗑  │
 └───────────────────────────────────────────────────────────────────┘
 
 Showing 5 of 15 volunteers
@@ -181,7 +181,7 @@ Showing 5 of 15 volunteers
 - Email
 - Phone
 
-**Example:** Type "VK4P" to find all callsigns starting with VK4P
+**Example:** Type "VK4A" to find all callsigns starting with VK4A
 
 **Real-time filtering:** Results update as you type
 
@@ -211,19 +211,19 @@ Same form as "Add Volunteer" but pre-populated with existing data
 ├─────────────────────────────────────────┤
 │                                         │
 │ Callsign: *                             │
-│ [VK4PMC____________] (read-only)        │
+│ [VK4ABC____________] (read-only)        │
 │                                         │
 │ First Name: *                           │
-│ [Paul______________]                    │
+│ [John______________]                    │
 │                                         │
 │ Last Name: *                            │
-│ [McDonald__________]                    │
+│ [Doe_______________]                    │
 │                                         │
 │ Email:                                  │
-│ [VK4PMCPaul@outlook.com]               │
+│ [user1@example.com_________________]   │
 │                                         │
 │ Phone:                                  │
-│ [0434052206________]                    │
+│ [0400000001________]                    │
 │                                         │
 │ Role:                                   │
 │ [Coordinator ▾]                         │
@@ -256,7 +256,7 @@ Click **trash icon (🗑)** next to volunteer name
 ├─────────────────────────────────────────┤
 │                                         │
 │ Are you sure you want to delete         │
-│ VK4PMC (Paul McDonald)?                 │
+│ VK4ABC (John Doe)?                      │
 │                                         │
 │ ⚠️ Warning: This volunteer is assigned  │
 │ to 3 upcoming events. Those assignments │
@@ -278,7 +278,7 @@ Click **"Delete"** button
 **Result:**
 - Volunteer removed from database
 - All event assignments removed
-- Red notification: "VK4PMC deleted successfully"
+- Red notification: "VK4ABC deleted successfully"
 - Warning: "3 events updated (assignments removed)"
 
 ---
@@ -299,8 +299,8 @@ volunteers-export-2025-11-23.csv
 **File contents:**
 ```csv
 callsign,firstName,lastName,email,phone,role,createdAt
-VK4PMC,Paul,McDonald,VK4PMCPaul@outlook.com,0434052206,coordinator,2025-01-15T10:00:00Z
-VK4GJW,Greg,Wilson,greg@example.com,0412345678,operator,2025-02-20T14:30:00Z
+VK4ABC,John,Doe,user1@example.com,0400000001,coordinator,2025-01-15T10:00:00Z
+VK4DEF,Jane,Smith,user2@example.com,0400000002,operator,2025-02-20T14:30:00Z
 ```
 
 **Use Cases:**
@@ -384,7 +384,7 @@ VK4GJW,Greg,Wilson,greg@example.com,0412345678,operator,2025-02-20T14:30:00Z
 ## 9. Tips & Best Practices
 
 ### Data Entry
-- ✅ Use standard callsign format (e.g., VK4PMC)
+- ✅ Use standard callsign format (e.g., VK4ABC)
 - ✅ Include contact info for all volunteers
 - ✅ Set role accurately (helps with filtering)
 - ✅ Add notes for special requirements
