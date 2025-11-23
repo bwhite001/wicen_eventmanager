@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{EVENT_NAME}} - WICEN Operational Guide</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #000;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* Cover Page Styles */
+        .cover-page {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .cover-title {
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .cover-subtitle {
+            font-size: 18pt;
+            margin-bottom: 60px;
+        }
+
+        .cover-main-title {
+            font-size: 32pt;
+            font-weight: bold;
+            margin-top: 80px;
+        }
+
+        /* Section Headers */
+        h1 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        h2 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        /* Numbered Lists */
+        .instruction-list {
+            counter-reset: instruction-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .instruction-list > li {
+            counter-increment: instruction-counter;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .instruction-list > li::before {
+            content: counter(instruction-counter) ".";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Sub-lists */
+        .sub-list {
+            list-style: none;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .sub-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .sub-list li::before {
+            content: attr(data-letter) ")";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Bullet Lists */
+        .bullet-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .bullet-list li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            border: 1px solid #000;
+            padding: 8px;
+            vertical-align: top;
+        }
+
+        /* Special Formatting */
+        .bold {
+            font-weight: bold;
+        }
+
+        .underline {
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            border: 2px solid #000;
+            padding: 10px;
+            margin: 15px 0;
+            background-color: #f9f9f9;
+        }
+
+        .emergency-box {
+            border: 3px double #000;
+            padding: 15px;
+            margin: 20px 0;
+            background-color: #fff3cd;
+        }
+
+        /* GPS Coordinates */
+        .gps-coords {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 12pt;
+        }
+
+        /* Checkpoint Direction Sections */
+        .checkpoint-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+
+        .checkpoint-header {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-decoration: underline;
+        }
+
+        .direction-step {
+            margin-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* Frequency Display */
+        .frequency {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        /* Notes Section */
+        .notes-section {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-left: 4px solid #333;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ccc;
+            font-size: 9pt;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER PAGE -->
+<div class="cover-page">
+    <div class="cover-title">WICEN EXERCISE - {{EVENT_DATE_FORMATTED}}</div>
+    <div class="cover-subtitle">({{EVENT_NAME}})</div>
+    <div class="cover-main-title">WICEN Instructions</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- PAGE 2: EVENT OVERVIEW & PROCEDURES -->
+<h1>Event Overview</h1>
+
+<ol class="instruction-list">
+    <li>
+        Base station will be located at {{BASE_LOCATION}} with the start/finish officials. 
+        Base station will be established on {{EVENT_DAY}} morning and be operational by {{BASE_OPERATIONAL_TIME}}. 
+        Base will run call sign {{BASE_CALLSIGN}}. The event starts at {{EVENT_START_TIME}}.
+    </li>
+
+    <li>
+        {{#IF_REPEATER}}
+        A repeater will be necessary for the event. The frequency to be used will be {{PRIMARY_FREQUENCY}}. 
+        If we lose communications through the repeater the designated Simplex frequency is {{SIMPLEX_FREQUENCY}} 
+        to pass scores or messages.
+        {{/IF_REPEATER}}
+        {{#IF_SIMPLEX_ONLY}}
+        The frequency to be used will be {{SIMPLEX_FREQUENCY}}.
+        {{/IF_SIMPLEX_ONLY}}
+        {{#IF_CROSS_BAND}}
+        Cross-band frequency: {{CROSS_BAND_FREQUENCY}}
+        {{/IF_CROSS_BAND}}
+    </li>
+</ol>
+
+<div class="highlight-box">
+    <p class="bold underline">ALL STATIONS WILL LOG IN:</p>
+    <ul class="bullet-list">
+        <li>With vehicle details when leaving home, or as soon as the repeater is accessible</li>
+        <li>As soon as you arrive at your checkpoint, and</li>
+        <li>When you are set up ready to operate</li>
+    </ul>
+</div>
+
+<ol class="instruction-list" start="3">
+    <li>
+        Operators shall use the following procedures:
+        <ul class="sub-list">
+            <li data-letter="a">
+                <span class="bold">{{BASE_CALLSIGN}} this is VK4???</span><br>
+                This means an unofficial message not requiring Base to write anything down.
+            </li>
+            <li data-letter="b">
+                <span class="bold">{{BASE_CALLSIGN}} this is VK4???, Scores Checkpoint ??</span><br>
+                You have event times ready to send. Base will respond when the logging software is ready 
+                to receive details. Commence sending with Checkpoint Number, Common Time, then Competitor 
+                numbers (groups of 10 or less).
+            </li>
+            <li data-letter="c">
+                <span class="bold">{{BASE_CALLSIGN}} this is VK4???, Official Message</span><br>
+                This means an official written message that base must log. Base will respond when the 
+                log pad is ready before you transmit. Must always include the sender, the recipient, 
+                the message number, the date and time and of course the message.
+            </li>
+        </ul>
+    </li>
+
+    <li>
+        <span class="bold underline">Stand-down Procedure:</span><br>
+        {{STAND_DOWN_PROCEDURE}}
+    </li>
+
+    <li>
+        <span class="bold underline">Scoring Guidelines:</span><br>
+        {{SCORING_GUIDELINES}}
+    </li>
+</ol>
+
+<div class="notes-section">
+    <p class="bold">IMPORTANT NOTES:</p>
+    <ul class="bullet-list">
+        {{#EACH SAFETY_REQUIREMENTS}}
+        <li>{{this}}</li>
+        {{/EACH}}
+    </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- PAGE 3: CHECKPOINT ASSIGNMENTS -->
+<h1>Checkpoint Operator Assignments</h1>
+
+<h2>Base Station - {{BASE_LOCATION}}</h2>
+<p><span class="bold">GPS:</span> <span class="gps-coords">{{BASE_GPS_LAT}}, {{BASE_GPS_LON}}</span></p>
+<p><span class="bold">Operators:</span> {{BASE_OPERATORS}}</p>
+<p><span class="bold">Frequency:</span> <span class="frequency">{{PRIMARY_FREQUENCY}}</span></p>
+{{#IF SIMPLEX_FREQUENCY}}
+<p><span class="bold">Simplex Fallback:</span> <span class="frequency">{{SIMPLEX_FREQUENCY}}</span></p>
+{{/IF}}
+
+<table>
+    <thead>
+        <tr>
+            <th>Checkpoint</th>
+            <th>Location</th>
+            <th>Operators</th>
+            <th>GPS Coordinates</th>
+            <th>Cross-band</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#EACH CHECKPOINTS}}
+        <tr>
+            <td class="bold">{{shortName}}</td>
+            <td>
+                {{name}}<br>
+                {{#IF distanceFromStart}}
+                <span style="font-size: 9pt; color: #666;">{{distanceFromStart}}</span>
+                {{/IF}}
+            </td>
+            <td>
+                {{#EACH operators}}
+                {{callsign}} ({{firstName}}){{#IF isPrimary}} - Primary{{/IF}}<br>
+                {{/EACH}}
+            </td>
+            <td class="gps-coords">
+                {{gpsLat}},<br>
+                {{gpsLon}}
+            </td>
+            <td>
+                {{#IF crossBandFreq}}
+                <span class="frequency">{{crossBandFreq}}</span>
+                {{/IF}}
+            </td>
+        </tr>
+        {{/EACH}}
+    </tbody>
+</table>
+
+<div class="notes-section">
+    <p class="bold">GENERAL NOTES:</p>
+    <ul class="bullet-list">
+        <li>Be self-sufficient for food and drinks for the day</li>
+        <li>Hi-vis vests mandatory for all operators</li>
+        <li>Arrive at checkpoint 30-60 minutes before it opens</li>
+        <li>Check in with base immediately upon arrival</li>
+        <li>Report any incidents or issues to base immediately</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- PAGE 4: SAFETY & EMERGENCY CONTACTS -->
+<h1>Safety Requirements & Emergency Contacts</h1>
+
+<h2>Safety Requirements</h2>
+<ul class="bullet-list">
+    {{#EACH SAFETY_REQUIREMENTS}}
+    <li>{{this}}</li>
+    {{/EACH}}
+</ul>
+
+<div class="emergency-box">
+    <h2>Emergency Contacts</h2>
+    {{#EACH EMERGENCY_CONTACTS}}
+    <p>
+        <span class="bold">{{role}}:</span><br>
+        {{name}}{{#IF callsign}} ({{callsign}}){{/IF}}<br>
+        <span class="bold">Phone:</span> {{phone}}
+        {{#IF email}}<br><span class="bold">Email:</span> {{email}}{{/IF}}
+    </p>
+    {{/EACH}}
+
+    <p style="margin-top: 15px;">
+        <span class="bold" style="font-size: 12pt;">Emergency Services: 000</span><br>
+        <span style="font-size: 10pt;">Use for life-threatening emergencies only</span>
+    </p>
+</div>
+
+<h2>Stand-down Procedure</h2>
+<ol>
+    <li>Call base after sweep vehicle passes your checkpoint</li>
+    <li>Pack up all equipment systematically</li>
+    <li>Return all equipment to base station</li>
+    <li>Sign out with base operator before departing</li>
+    <li>Report any incidents or equipment issues</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- PAGES 5+: DETAILED CHECKPOINT DIRECTIONS -->
+{{#EACH CHECKPOINTS}}
+<div class="checkpoint-section">
+    <div class="checkpoint-header">
+        {{name}} ({{distanceFromStart}})
+    </div>
+
+    <h3>GPS COORDINATES:</h3>
+    <p style="margin-left: 20px;">
+        <span class="bold">Latitude:</span> <span class="gps-coords">{{gpsLat}}</span><br>
+        <span class="bold">Longitude:</span> <span class="gps-coords">{{gpsLon}}</span>
+    </p>
+
+    <h3>DIRECTIONS FROM BASE:</h3>
+    <div style="margin-left: 20px;">
+        {{#IF directions}}
+        {{directions}}
+        {{ELSE}}
+        <p><em>Use GPS coordinates provided above for navigation.</em></p>
+        {{/IF}}
+    </div>
+
+    {{#IF crossBandFreq}}
+    <h3>CROSS-BAND FREQUENCY:</h3>
+    <p style="margin-left: 20px;">
+        <span class="frequency">{{crossBandFreq}}</span>
+    </p>
+    {{/IF}}
+
+    <h3>OPERATORS ASSIGNED:</h3>
+    <ul class="bullet-list" style="margin-left: 20px;">
+        {{#EACH operators}}
+        <li>{{callsign}} ({{firstName}}){{#IF isPrimary}} - <span class="bold">Primary</span>{{/IF}}</li>
+        {{/EACH}}
+    </ul>
+
+    {{#IF notes}}
+    <h3>NOTES:</h3>
+    <div class="notes-section">
+        {{notes}}
+    </div>
+    {{/IF}}
+
+    <div style="margin-top: 15px; font-size: 10pt; color: #666;">
+        <p>
+            <span class="bold">Distance from Start:</span> {{distanceFromStart}}<br>
+            {{#IF expectedFirstRunner}}
+            <span class="bold">Expected First Runner:</span> {{expectedFirstRunner}}<br>
+            {{/IF}}
+            {{#IF checkpointCloses}}
+            <span class="bold">Checkpoint Closes:</span> {{checkpointCloses}}
+            {{/IF}}
+        </p>
+    </div>
+</div>
+
+{{#UNLESS @last}}
+<div class="page-break"></div>
+{{/UNLESS}}
+{{/EACH}}
+
+<!-- FOOTER (on last page) -->
+<div class="footer">
+    <p>WICEN Event Manager - Generated {{GENERATION_DATE}}</p>
+    <p>{{EVENT_NAME}} - {{EVENT_DATE_FORMATTED}}</p>
+</div>
+
+</body>
+</html>

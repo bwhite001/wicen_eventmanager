@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Generation Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .demo-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            min-height: 100px;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>WICEN PDF Generator - Demo</h1>
+    
+    <div class="demo-section">
+        <h2>Test Data</h2>
+        <p>Using sample event: <strong>Brisbane Trail Marathon 2025</strong></p>
+        <button onclick="generateSamplePDF()">Generate PDF</button>
+        <button onclick="downloadTemplate()">Download Template</button>
+        <button onclick="viewSampleData()">View Sample Data</button>
+    </div>
+
+    <div class="demo-section">
+        <h2>Status</h2>
+        <div id="status">Ready to generate PDF...</div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Sample Data Preview</h2>
+        <pre id="dataPreview"></pre>
+    </div>
+
+    <!-- Load required libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+
+    <script>
+        // Sample event data
+        const sampleEventData = {
+            EVENT_NAME: "Brisbane Trail Marathon",
+            EVENT_DATE_FORMATTED: "27th April 2025",
+            EVENT_DAY: "Sunday",
+            EVENT_START_TIME: "0600hrs",
+            GENERATION_DATE: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+
+            BASE_LOCATION: "Enoggera Reservoir, 60 Mt Nebo Rd, The Gap",
+            BASE_GPS_LAT: "-27.4450",
+            BASE_GPS_LON: "152.9500",
+            BASE_CALLSIGN: "VK4WIP",
+            BASE_OPERATIONAL_TIME: "0530hrs",
+            BASE_OPERATORS: "VK4PMC (Paul), VK4GJW (Greg)",
+
+            IF_REPEATER: true,
+            IF_SIMPLEX_ONLY: false,
+            IF_CROSS_BAND: true,
+            PRIMARY_FREQUENCY: "147.125 MHz + offset",
+            SIMPLEX_FREQUENCY: "147.500 MHz",
+            CROSS_BAND_FREQUENCY: "438.975 MHz",
+
+            STAND_DOWN_PROCEDURE: "Call base after sweep vehicle passes your checkpoint. Pack up all equipment and return to base station. Sign out with base operator.",
+            SCORING_GUIDELINES: "Group competitor times in segments of 10 or less. Send Checkpoint Number first, then Common Time, followed by Competitor numbers.",
+
+            SAFETY_REQUIREMENTS: [
+                "Hi-vis vests mandatory for all operators",
+                "Be on site 30-60 minutes before checkpoint opens",
+                "Be self-sufficient for food and drinks",
+                "Carry first aid kit",
+                "Check in with base upon arrival",
+                "Report any incidents immediately"
+            ],
+
+            EMERGENCY_CONTACTS: [
+                {
+                    role: "Event Organizer",
+                    name: "Paul Vennels",
+                    phone: "0407 584 704"
+                },
+                {
+                    role: "WICEN Coordinator",
+                    name: "Paul McDonald",
+                    callsign: "VK4PMC",
+                    phone: "0434 052 206",
+                    email: "VK4PMCPaul@outlook.com"
+                }
+            ],
+
+            CHECKPOINTS: [
+                {
+                    shortName: "CP1",
+                    name: "Checkpoint 1 - Centre Road",
+                    distanceFromStart: "5km",
+                    gpsLat: "-27.433314",
+                    gpsLon: "152.89037",
+                    crossBandFreq: "439.025 MHz",
+                    operators: [
+                        { callsign: "VK4ACF", firstName: "Rod", isPrimary: true },
+                        { callsign: "VK4BRW", firstName: "Brandon", isPrimary: false },
+                        { callsign: "VK4SQL", firstName: "Stephen", isPrimary: false }
+                    ],
+                    directions: "1. Exit Enoggera Reservoir, turn right onto Mt Nebo Road\n2. Continue for 3.2km\n3. Turn right onto Centre Road\n4. Travel 500m, look for WICEN sign on left\n5. Park in designated area",
+                    notes: "Gate code: 5198\nLimited phone coverage\nNearest facilities: 2km back on Mt Nebo Road",
+                    expectedFirstRunner: "0630hrs",
+                    checkpointCloses: "1400hrs"
+                },
+                {
+                    shortName: "CP1A",
+                    name: "Checkpoint 1A - Centre Road (Hell Hole)",
+                    distanceFromStart: "9.6km",
+                    gpsLat: "-27.44370",
+                    gpsLon: "152.86403",
+                    crossBandFreq: "438.975 MHz",
+                    operators: [
+                        { callsign: "VK4SIR", firstName: "Peter", isPrimary: true },
+                        { callsign: "VK4DJM", firstName: "David", isPrimary: false }
+                    ],
+                    directions: "1. From CP1, continue on Centre Road for 4.4km\n2. Look for Hell Hole trail entrance on right\n3. WICEN sign visible from road",
+                    notes: "Very limited phone coverage\nSteep terrain - use caution",
+                    expectedFirstRunner: "0645hrs",
+                    checkpointCloses: "1430hrs"
+                }
+            ]
+        };
+
+        function updateStatus(message, isError = false) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.style.backgroundColor = isError ? '#ffebee' : '#e8f5e9';
+            statusDiv.style.color = isError ? '#c62828' : '#2e7d32';
+        }
+
+        function viewSampleData() {
+            document.getElementById('dataPreview').textContent = JSON.stringify(sampleEventData, null, 2);
+        }
+
+        async function generateSamplePDF() {
+            try {
+                updateStatus('Generating PDF...');
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 20;
+                let yPos = margin;
+
+                // Helper function
+                const checkPageBreak = (requiredSpace) => {
+                    if (yPos + requiredSpace > pageHeight - margin) {
+                        doc.addPage();
+                        yPos = margin;
+                        return true;
+                    }
+                    return false;
+                };
+
+                // Page 1: Cover
+                doc.setFontSize(24);
+                doc.text('WICEN EXERCISE - ' + sampleEventData.EVENT_DATE_FORMATTED, pageWidth / 2, 60, { align: 'center' });
+                doc.setFontSize(18);
+                doc.text('(' + sampleEventData.EVENT_NAME + ')', pageWidth / 2, 75, { align: 'center' });
+                doc.setFontSize(32);
+                doc.text('WICEN Instructions', pageWidth / 2, 140, { align: 'center' });
+
+                // Page 2: Overview
+                doc.addPage();
+                yPos = margin;
+
+                doc.setFontSize(16);
+                doc.setFont(undefined, 'bold');
+                doc.text('Event Overview', margin, yPos);
+                yPos += 10;
+
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'normal');
+
+                const instructions = [
+                    `1. Base station will be located at ${sampleEventData.BASE_LOCATION} with the start/finish officials. Base will run call sign ${sampleEventData.BASE_CALLSIGN}. The event starts at ${sampleEventData.EVENT_START_TIME}.`,
+                    `2. The frequency to be used will be ${sampleEventData.PRIMARY_FREQUENCY}. Simplex fallback: ${sampleEventData.SIMPLEX_FREQUENCY}.`,
+                    `3. ALL STATIONS WILL LOG IN:\n   - With vehicle details when leaving home\n   - As soon as you arrive at checkpoint\n   - When set up ready to operate`,
+                ];
+
+                instructions.forEach(instruction => {
+                    checkPageBreak(20);
+                    const lines = doc.splitTextToSize(instruction, pageWidth - margin * 2);
+                    doc.text(lines, margin, yPos);
+                    yPos += lines.length * 5 + 8;
+                });
+
+                // Page 3: Checkpoint Table
+                doc.addPage();
+                doc.setFontSize(16);
+                doc.setFont(undefined, 'bold');
+                doc.text('Checkpoint Operator Assignments', margin, margin);
+
+                doc.autoTable({
+                    startY: margin + 10,
+                    head: [['CP', 'Location', 'Operators', 'GPS Coordinates', 'Cross-band']],
+                    body: sampleEventData.CHECKPOINTS.map(cp => [
+                        cp.shortName,
+                        cp.name + '\n' + cp.distanceFromStart,
+                        cp.operators.map(op => `${op.callsign} (${op.firstName})${op.isPrimary ? ' *' : ''}`).join('\n'),
+                        `${cp.gpsLat}\n${cp.gpsLon}`,
+                        cp.crossBandFreq
+                    ]),
+                    styles: { fontSize: 9, cellPadding: 3 },
+                    headStyles: { fillColor: [220, 220, 220], textColor: [0, 0, 0], fontStyle: 'bold' },
+                    columnStyles: {
+                        0: { cellWidth: 15 },
+                        1: { cellWidth: 40 },
+                        2: { cellWidth: 45 },
+                        3: { cellWidth: 35 },
+                        4: { cellWidth: 30 }
+                    }
+                });
+
+                // Checkpoint Details Pages
+                sampleEventData.CHECKPOINTS.forEach((checkpoint, index) => {
+                    doc.addPage();
+                    yPos = margin;
+
+                    doc.setFontSize(14);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(checkpoint.name, margin, yPos);
+                    yPos += 10;
+
+                    doc.setFontSize(11);
+                    doc.setFont(undefined, 'normal');
+
+                    // GPS
+                    doc.setFont(undefined, 'bold');
+                    doc.text('GPS COORDINATES:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    doc.text(`Latitude:  ${checkpoint.gpsLat}`, margin + 5, yPos);
+                    yPos += 5;
+                    doc.text(`Longitude: ${checkpoint.gpsLon}`, margin + 5, yPos);
+                    yPos += 10;
+
+                    // Directions
+                    if (checkpoint.directions) {
+                        doc.setFont(undefined, 'bold');
+                        doc.text('DIRECTIONS FROM BASE:', margin, yPos);
+                        yPos += 6;
+                        doc.setFont(undefined, 'normal');
+                        const dirLines = checkpoint.directions.split('\n');
+                        dirLines.forEach(line => {
+                            doc.text(line, margin + 5, yPos);
+                            yPos += 5;
+                        });
+                        yPos += 5;
+                    }
+
+                    // Operators
+                    doc.setFont(undefined, 'bold');
+                    doc.text('OPERATORS ASSIGNED:', margin, yPos);
+                    yPos += 6;
+                    doc.setFont(undefined, 'normal');
+                    checkpoint.operators.forEach(op => {
+                        doc.text(`• ${op.callsign} (${op.firstName})${op.isPrimary ? ' - Primary' : ''}`, margin + 5, yPos);
+                        yPos += 5;
+                    });
+                    yPos += 5;
+
+                    // Notes
+                    if (checkpoint.notes) {
+                        doc.setFont(undefined, 'bold');
+                        doc.text('NOTES:', margin, yPos);
+                        yPos += 6;
+                        doc.setFont(undefined, 'normal');
+                        const noteLines = checkpoint.notes.split('\n');
+                        noteLines.forEach(line => {
+                            doc.text(line, margin + 5, yPos);
+                            yPos += 5;
+                        });
+                    }
+                });
+
+                // Save PDF
+                const filename = 'Brisbane-Trail-Marathon-2025-Operations-Guide.pdf';
+                doc.save(filename);
+
+                updateStatus(`✓ PDF generated successfully: ${filename}`);
+            } catch (error) {
+                console.error('PDF generation error:', error);
+                updateStatus(`✗ Error generating PDF: ${error.message}`, true);
+            }
+        }
+
+        function downloadTemplate() {
+            updateStatus('Template download would trigger here. In the actual app, this would download the HTML template file.');
+        }
+
+        // Auto-load sample data on page load
+        window.addEventListener('load', () => {
+            viewSampleData();
+        });
+    </script>
+</body>
+</html>

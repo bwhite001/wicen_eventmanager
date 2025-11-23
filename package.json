@@ -1,0 +1,48 @@
+{
+  "name": "wicen-event-manager",
+  "version": "1.0.0",
+  "description": "WICEN Event Operator Management System - Manage volunteer assignments for trail running events",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "lint": "eslint js/*.js app.js",
+    "lint:fix": "eslint js/*.js app.js --fix",
+    "serve": "http-server -p 8000 -c-1",
+    "dev": "npm run serve"
+  },
+  "keywords": [
+    "wicen",
+    "event-management",
+    "volunteer-management",
+    "offline-first",
+    "pwa"
+  ],
+  "author": "WICEN Queensland",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "http-server": "^14.1.1",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "transform": {},
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "js/**/*.js",
+      "app.js",
+      "!js/pdf-generator.js"
+    ]
+  }
+}
