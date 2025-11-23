@@ -1,4 +1,4 @@
-ename: Deploy to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -57,10 +57,25 @@ jobs:
     - name: Setup Pages
       uses: actions/configure-pages@v4
     
+    - name: Create deployment directory
+      run: |
+        mkdir -p _site
+        # Copy only necessary files for the web application
+        cp index.html _site/
+        cp styles.css _site/
+        cp app.js _site/
+        cp sw.js _site/
+        cp -r js _site/
+        cp -r templates _site/
+        # Copy any other static assets if they exist
+        [ -d "assets" ] && cp -r assets _site/ || true
+        [ -d "images" ] && cp -r images _site/ || true
+        [ -d "fonts" ] && cp -r fonts _site/ || true
+    
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
-        path: '.'
+        path: '_site'
     
     - name: Deploy to GitHub Pages
       id: deployment
