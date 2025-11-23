@@ -20,7 +20,8 @@ import {
     renderPageContent,
     setHeaderActions,
     getFormData,
-    validateForm
+    validateForm,
+    closeModal
 } from './ui.js';
 import {
     validateEmail,
@@ -72,7 +73,17 @@ export async function loadVolunteersList() {
  * Render volunteers page
  */
 async function renderVolunteersPage() {
-    const volunteers = await getAllVolunteers(currentFilters);
+    // Prepare filters for database query
+    const dbFilters = {
+        search: currentFilters.search
+    };
+
+    // Only add role filter if not 'all'
+    if (currentFilters.role !== 'all') {
+        dbFilters.role = currentFilters.role;
+    }
+
+    const volunteers = await getAllVolunteers(dbFilters);
 
     const html = `
         <div class="volunteers-container">
@@ -241,15 +252,18 @@ export async function showAddVolunteerModal() {
             { label: 'Cancel', action: 'cancel', class: 'btn-secondary' },
             { label: 'Add Volunteer', action: 'save', class: 'btn-primary' }
         ],
-        onAction: async (action, modal) => {
+        onAction: (action, modal) => {
             if (action === 'save') {
                 const form = modal.querySelector('#volunteer-form');
-                if (await handleVolunteerSave(form)) {
-                    return true; // Close modal
-                }
-                return false; // Keep modal open
+                // Handle async save
+                handleVolunteerSave(form).then(success => {
+                    if (success) {
+                        closeModal('save');
+                    }
+                });
+                return false; // Prevent automatic close
             }
-            return true;
+            return true; // Allow close for other actions
         }
     });
 }
@@ -273,15 +287,18 @@ export async function showEditVolunteerModal(volunteerId) {
                 { label: 'Cancel', action: 'cancel', class: 'btn-secondary' },
                 { label: 'Save Changes', action: 'save', class: 'btn-primary' }
             ],
-            onAction: async (action, modal) => {
+            onAction: (action, modal) => {
                 if (action === 'save') {
                     const form = modal.querySelector('#volunteer-form');
-                    if (await handleVolunteerSave(form, volunteerId)) {
-                        return true; // Close modal
-                    }
-                    return false; // Keep modal open
+                    // Handle async save
+                    handleVolunteerSave(form, volunteerId).then(success => {
+                        if (success) {
+                            closeModal('save');
+                        }
+                    });
+                    return false; // Prevent automatic close
                 }
-                return true;
+                return true; // Allow close for other actions
             }
         });
     } catch (error) {
